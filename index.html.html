@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineHub FREE WACTH NOW ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0b0e1a;
+--ink:#f3ecdc;
+--muted:#a0a6bd;
+--card:#151a2e;
+--line:#2a3150;
+--amber:#f2a33a;
+}
+
+*{box-sizing:border-box;margin:0}
+
+body{
+background:var(--bg);
+color:var(--ink);
+font:16px/1.6 "DM Sans",sans-serif;
+}
+
+.wrap{
+max-width:1100px;
+margin:auto;
+padding:0 20px;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+font:700 1.7rem "Oswald",sans-serif;
+cursor:pointer;
+}
+
+.logo i{
+color:var(--amber);
+font-style:normal;
+}
+
+header p{
+color:var(--muted);
+font-size:.9rem;
+}
+
+.stage{
+position:relative;
+aspect-ratio:16/9;
+border-radius:12px;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+padding:36px;
+overflow:hidden;
+background:#222;
+background-position:center;
+background-size:cover;
+cursor:pointer;
+}
+
+.stage::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+0deg,
+rgba(0,0,0,.88),
+rgba(0,0,0,.05) 80%
+);
+pointer-events:none;
+}
+
+.stage>*{position:relative}
+
+.badge{
+align-self:flex-start;
+background:var(--amber);
+color:#14182b;
+font-weight:700;
+padding:3px 12px;
+border-radius:4px;
+margin-bottom:12px;
+font-size:.9rem;
+}
+
+.stage h1{
+font:700 clamp(2.4rem,7vw,5rem)/1 "Oswald",sans-serif;
+margin-bottom:10px;
+}
+
+.stage p{
+max-width:52ch;
+margin-bottom:6px;
+}
+
+.meta{
+opacity:.85;
+font-size:.92rem;
+margin-bottom:20px;
+}
+
+.actions{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.btn{
+display:inline-block;
+border:0;
+cursor:pointer;
+font:700 .95rem "DM Sans",sans-serif;
+padding:11px 22px;
+border-radius:6px;
+text-decoration:none;
+background:#fff;
+color:#14182b;
+}
+
+.btn.ghost{
+background:rgba(255,255,255,.18);
+color:#fff;
+border:1px solid rgba(255,255,255,.6);
+}
+
+.bar{
+position:absolute;
+left:0;
+bottom:0;
+height:5px;
+width:100%;
+background:var(--amber);
+transform-origin:left;
+transform:scaleX(0);
+pointer-events:none;
+}
+
+.thumbs{
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:10px;
+margin:14px 0 0;
+}
+
+.thumb{
+border:1px solid var(--line);
+background:var(--card);
+color:var(--ink);
+border-radius:8px;
+padding:0;
+cursor:pointer;
+text-align:left;
+overflow:hidden;
+font:inherit;
+}
+
+.thumb span{
+display:block;
+aspect-ratio:16/9;
+background-position:center;
+background-size:cover;
+background-color:#252a3a;
+}
+
+.thumb b{
+display:block;
+padding:8px 10px;
+font-size:.85rem;
+line-height:1.3;
+}
+
+.thumb[aria-current="true"]{
+border-color:var(--amber);
+box-shadow:0 0 0 2px var(--amber);
+}
+
+.note{
+color:var(--muted);
+font-size:.85rem;
+margin:26px 0 30px;
+}
+
+@media(max-width:760px){
+.stage{padding:20px}
+.stage h1{font-size:1.9rem}
+#line,#meta{display:none}
+.thumbs{grid-template-columns:repeat(2,1fr)}
+header{
+flex-direction:column;
+align-items:flex-start;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+<span class="logo" id="logo">Cine<i>Hub</i></span>
+<p> ❤️ Trending Hindi Movies</p>
+</header>
+
+<section class="stage" id="stage">
+
+<span class="badge" id="badge"></span>
+<h1 id="title"></h1>
+<p id="line"></p>
+<p class="meta" id="meta"></p>
+
+<div class="actions">
+
+<a class="btn" id="watch" href="#">
+▶ Watch Full MOVIE
+</a>
+
+<button class="btn ghost" id="toggle" type="button"> Pause
+</button>
+
+</div>
+
+<div class="bar" id="bar"></div>
+
+</section>
+
+<div class="thumbs" id="thumbs"></div>
+
+
+</div>
+
+<script>
+
+// =================================
+// MASTER LINK
+// =================================
+
+const MASTER_LINK =
+"https://livexv7e56v.blogspot.com/";
+
+
+// =================================
+// MAIN BANNER IMAGE LINK
+// =================================
+
+const MAIN_BANNER_IMAGE =
+"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhmTXv7UyqnbRSvvwUwTv0QPitbnWuVsUs1VNPzLDCdO5UTT4D44pXV9i60WR41UN7U25HS3osH-CY3b9_JYQ9knh1rX_IqJQtw6byoWmQCUS6MUZp0gBHY0Mt07GmSncbUa03iA4Nk_0OsEMvkPHuKsxUVr9rmlIK__b4M6LN73nYUVBUCRxzqZA6fUb5G/s1600/image.png";
+
+
+// =================================
+// SIX MOVIE IMAGE LINKS
+// =================================
+
+const M = [
+
+{
+t:"Avengers: Doomsday",
+badge:"Featured Movie",
+line:"Shah Rukh Khan returns to the big screen.",
+meta:"Action · Hindi",
+image:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEglRZEVLMqCm7HIzAinGryP-bOp95CYccDi0T9RBCg5Osb95nj5QRmxUtD_e28BdIfgSz16FuQrGDZNkwayRUJ0rp_L6veJahWIwG56B3qsXqcuz5-n9qkc-1ZRCsZHgUwNhuD8WxcEfpKuGjNeQVcd5JFb3EoA-ZbSC5bpfJhbYYrP8ru3L2RzGW1COfcR/s1600/image.png"
+},
+
+{
+t:"Maatrubhumie",
+badge:"Trending Movie",
+line:"A battle for honour.",
+meta:"War Drama · Hindi",
+image:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjK_oUI2LLziRu6LsdzWFbFKqo5Ku25Ab15mNgfRh6HonWaOfiDyNgToFMDylwtP3sveHdUrARUcoqZ7oO3e37kDONY2yhcY7zjILmhD0pzfJNaCTGPlX9eJ7m3kRA5R0B0aD6doYL5im5N_UBIZBBLZ1KguAZmVTcAdwaIArsLOeaqYDanSwmqDNvs0xW_/s1600/image.png"
+},
+
+{
+t:"Eetha",
+badge:"Trending Movie",
+line:"A story of holding on and letting go.",
+meta:"Drama · Hindi",
+image:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4VGeuAIl79ZcsLCulZ79n78kooO4AXv5w21IH0YBV4HEeZaaBX3pQ8Un68kNrTcJf89TejP7FmIZf9oSNoitgnNLEO8xOmZI7Z8uHnHq8NY5CKySuEe7hjnhUKT9zScRi0e15KePdGw5gdP6CnQ9u0b2iZT1ExBbugaRGIMqmz793gIXORCiH8r3n-7PN/s1600/image.png"
+},
+
+{
+t:"Mr. & Mrs. Grey",
+badge:"Featured Movie",
+line:"A psychological thriller.",
+meta:"Thriller · Hindi",
+image:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbts8OKp9eRhi3j8DIpklTKSp3wVnBcio5DH-Q7EQgg1OBLH6TBxrH2D-Pj9o8W8vpJS3rGW5M2mz1qisf2fQVhfQDmYtu2rY3AYKYKcF7PJ5I_jMpEYF0OHPjtZdFsm2IhxJGrsvTcpOlvpdo6roxLWSTFDMcqB6OhA3fDWIEKEqLvOsxnqX2k2DY19_F/s1600/image.png"
+},
+
+{
+t:"Dhurandhar: The Revenge",
+badge:"Popular Movie",
+line:"An action-packed story.",
+meta:"Action · Hindi",
+image:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhKZLMCMYUnWcfgjfHfayCgHeUd0_BYtIToSwXwmO0FzjsbTBPH5ckSAtqCo7aSRAFg9fpO4rECzWRSWTXLEqarrLRE-ftMmwwPHcw_0v-1ptpNeo-cADVWQHJhESc6Nv6StV0IEOoXJO_tSHZgIGBNyAOtl6Fbu3pkKyLxZfNOapLtOhkiM40cPd8YIiit/s1600/image.png"
+},
+
+{
+t:"King",
+badge:"Coming Soon",
+line:"An epic cinematic journey.",
+meta:"Epic · Hindi",
+image:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgIl954lZKS31pkIrHqbldSZ7isRnvEmMxUtritBBSLr_b1vrYN1WFzK09PWoBd5hS2CIeYyqLRN5olvf6aZL1dnKRYm4RwYpKh4mbWlVBHPX3muZz_4CxUR2RveWZKPiOLdMckp0xjBM1W7nzHjaPpr_EWvHnhcrj6j6X5ZOWP6dPII8-qepevgNVQW9U5/s1600/image.png"
+}
+
+];
+
+
+// =================================
+// ELEMENTS
+// =================================
+
+const $ = id => document.getElementById(id);
+
+const stage = $("stage");
+const bar = $("bar");
+const toggle = $("toggle");
+const thumbs = $("thumbs");
+
+let current = -1;
+let playing = true;
+let remaining = 6000;
+let startedAt = 0;
+let timer = null;
+
+
+// =================================
+// MASTER LINK FUNCTION
+// =================================
+
+function openMaster(){
+window.open(MASTER_LINK,"_blank","noopener");
+}
+
+
+// =================================
+// IMAGE FUNCTION
+// =================================
+
+function setBanner(image){
+
+stage.style.backgroundImage =
+"url('" + image.replace(/'/g,"%27") + "')";
+
+}
+
+
+// =================================
+// MAIN BANNER DETAILS
+// =================================
+
+function showMainBanner(){
+
+current = -1;
+
+$("badge").textContent = "Welcome to CineHub";
+$("title").textContent = "Now Playing";
+$("line").textContent = "Trending Hindi Movies.";
+$("meta").textContent = "Featured Collection · Hindi";
+
+setBanner(MAIN_BANNER_IMAGE);
+
+Array.from(thumbs.children).forEach(button=>{
+button.setAttribute("aria-current","false");
+});
+
+remaining = 6000;
+
+if(playing){
+startTimer();
+}else{
+updateBar();
+}
+
+}
+
+
+// =================================
+// CREATE THUMBNAILS
+// =================================
+
+M.forEach((movie,index)=>{
+
+const button = document.createElement("button");
+button.className = "thumb";
+button.type = "button";
+
+const image = document.createElement("span");
+
+image.style.backgroundImage =
+"url('" + movie.image.replace(/'/g,"%27") + "')";
+
+const title = document.createElement("b");
+title.textContent = movie.t;
+
+button.appendChild(image);
+button.appendChild(title);
+
+button.onclick = function(e){
+
+e.stopPropagation();
+
+show(index);
+
+openMaster();
+
+};
+
+thumbs.appendChild(button);
+
+});
+
+
+// =================================
+// SHOW MOVIE DETAILS
+// =================================
+
+function show(index){
+
+current = index;
+
+const movie = M[current];
+
+$("badge").textContent = movie.badge;
+$("title").textContent = movie.t;
+$("line").textContent = movie.line;
+$("meta").textContent = movie.meta;
+
+// SHOW SELECTED MOVIE IMAGE
+setBanner(movie.image);
+
+Array.from(thumbs.children).forEach((button,i)=>{
+
+button.setAttribute(
+"aria-current",
+i === current ? "true" : "false"
+);
+
+});
+
+remaining = 6000;
+
+if(playing){
+startTimer();
+}else{
+updateBar();
+}
+
+}
+
+
+// =================================
+// SLIDER TIMER
+// =================================
+
+function updateBar(){
+
+const progress = 1 - (remaining / 6000);
+
+bar.style.transform =
+"scaleX(" + progress + ")";
+
+}
+
+function startTimer(){
+
+clearTimeout(timer);
+
+if(!playing) return;
+
+startedAt = Date.now();
+
+bar.style.transition = "none";
+
+updateBar();
+
+void bar.offsetWidth;
+
+bar.style.transition = "transform 6s linear";
+bar.style.transform = "scaleX(1)";
+
+timer = setTimeout(function(){
+
+if(current === -1){
+
+show(0);
+
+}else if(current === M.length - 1){
+
+showMainBanner();
+
+}else{
+
+show(current + 1);
+
+}
+
+},remaining);
+
+}
+
+
+// =================================
+// PAUSE SLIDER
+// =================================
+
+function pauseSlider(){
+
+if(!playing) return;
+
+playing = false;
+
+clearTimeout(timer);
+
+remaining -= Date.now() - startedAt;
+
+remaining = Math.max(0,remaining);
+
+bar.style.transition = "none";
+
+updateBar();
+
+toggle.textContent = "▶ Play";
+
+}
+
+
+// =================================
+// PLAY SLIDER
+// =================================
+
+function playSlider(){
+
+if(playing) return;
+
+playing = true;
+
+toggle.textContent = "Ⅱ Pause";
+
+if(remaining <= 0){
+
+if(current === -1){
+show(0);
+}else if(current === M.length - 1){
+showMainBanner();
+}else{
+show(current + 1);
+}
+
+}else{
+
+startTimer();
+
+}
+
+}
+
+
+// =================================
+// PAUSE / PLAY MASTER LINK
+// =================================
+
+toggle.onclick = function(e){
+
+e.stopPropagation();
+
+if(playing){
+pauseSlider();
+}else{
+playSlider();
+}
+
+openMaster();
+
+};
+
+
+// =================================
+// WATCH FULL VIDEO
+// =================================
+
+$("watch").onclick = function(e){
+
+e.preventDefault();
+e.stopPropagation();
+
+openMaster();
+
+};
+
+
+// =================================
+// LOGO CLICK
+// =================================
+
+$("logo").onclick = function(){
+
+openMaster();
+
+};
+
+
+// =================================
+// MAIN BANNER CLICK
+// =================================
+
+stage.onclick = function(e){
+
+if(e.target.closest(".actions")) return;
+
+openMaster();
+
+};
+
+
+// =================================
+// INITIALIZE
+// =================================
+
+showMainBanner();
+
+</script>
+
+</body>
+</html>
